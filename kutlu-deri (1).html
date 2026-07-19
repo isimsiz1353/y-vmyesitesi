@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Kutlu Deri</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EAE0CB;
+    --paper-alt:#E0D3B8;
+    --ruled:#C6AD84;
+    --ink:#2A2018;
+    --ink-soft:#6E5C46;
+    --red:#7A2E2A;
+    --green:#4C6B4F;
+    --card:#F5EEDC;
+    --card-shadow: 0 1px 0 rgba(42,32,24,0.08), 0 8px 20px -12px rgba(42,32,24,0.4);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'IBM Plex Sans', sans-serif;
+    color:var(--ink);
+    background:
+      repeating-linear-gradient(180deg, transparent, transparent 27px, rgba(198,173,132,0.5) 28px),
+      var(--paper);
+    min-height:100vh;
+    padding:28px 16px 60px;
+  }
+  .wrap{max-width:980px;margin:0 auto;}
+
+  header.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:14px;
+    border-bottom:3px double var(--ink);
+    padding-bottom:14px;
+    margin-bottom:22px;
+  }
+  h1{
+    font-family:'Special Elite', cursive;
+    font-size:30px;
+    letter-spacing:1px;
+    margin:0 0 4px;
+    transform:rotate(-0.6deg);
+  }
+  .subtitle{color:var(--ink-soft);font-size:13.5px;margin:0;}
+  .stamp-mini{
+    font-family:'Special Elite', cursive;
+    font-size:11.5px;
+    color:var(--red);
+    border:2px solid var(--red);
+    padding:4px 10px;
+    border-radius:4px;
+    transform:rotate(-4deg);
+    white-space:nowrap;
+  }
+
+  .monthbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    background:var(--card);
+    border:1px solid var(--ruled);
+    box-shadow:var(--card-shadow);
+    border-radius:8px;
+    padding:12px 16px;
+    margin-bottom:22px;
+  }
+  .monthnav{display:flex;align-items:center;gap:10px;}
+  .monthnav button{
+    font-family:'IBM Plex Mono', monospace;
+    background:none;border:1px solid var(--ink);
+    color:var(--ink);width:30px;height:30px;border-radius:6px;
+    cursor:pointer;font-size:15px;line-height:1;
+  }
+  .monthnav button:hover{background:var(--ink);color:var(--paper);}
+  .monthnav .label{
+    font-family:'Special Elite', cursive;
+    font-size:17px;min-width:170px;text-align:center;
+  }
+  .month-total{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;color:var(--ink-soft);
+  }
+  .month-total b{color:var(--red);font-size:16px;}
+
+  .addbar{margin-bottom:20px;}
+
+  .mailbar{
+    background:var(--card);border:1px solid var(--ruled);
+    box-shadow:var(--card-shadow);border-radius:8px;
+    padding:14px 16px;margin-bottom:20px;
+  }
+  .mailbar-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;}
+  .mail-hint{color:var(--ink-soft);font-size:11.5px;margin:8px 0 0;line-height:1.5;}
+  .addform{
+    display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;
+    background:var(--card);border:1px dashed var(--ruled);
+    border-radius:8px;padding:14px 16px;
+  }
+  .field{display:flex;flex-direction:column;gap:4px;}
+  .field label{font-size:11.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;}
+  .field input{
+    font-family:'IBM Plex Sans';font-size:14.5px;
+    border:none;border-bottom:1.5px solid var(--ink-soft);
+    background:transparent;padding:6px 2px;min-width:150px;color:var(--ink);
+  }
+  .field input:focus{outline:none;border-bottom-color:var(--red);}
+  .btn{
+    font-family:'IBM Plex Sans';font-weight:600;font-size:13.5px;
+    background:var(--ink);color:var(--paper);border:none;
+    padding:9px 16px;border-radius:6px;cursor:pointer;
+  }
+  .btn:hover{background:var(--red);}
+  .btn.ghost{background:transparent;border:1px solid var(--ink);color:var(--ink);}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper);}
+  .btn.small{padding:5px 10px;font-size:12px;}
+
+  .workers{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-bottom:36px;}
+
+  .card{
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--ruled);
+    border-radius:10px;
+    box-shadow:var(--card-shadow);
+    padding:16px 16px 14px;
+    overflow:hidden;
+  }
+  .card .paidstamp{
+    position:absolute;top:14px;right:-30px;
+    font-family:'Special Elite', cursive;
+    color:var(--green);border:3px solid var(--green);
+    padding:3px 40px;font-size:14px;letter-spacing:2px;
+    transform:rotate(18deg);opacity:0.85;pointer-events:none;
+  }
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px;}
+  .wname{font-family:'Special Elite', cursive;font-size:17px;}
+  .wname[contenteditable]:focus{outline:none;border-bottom:1px dashed var(--ink-soft);}
+  .wage-row{display:flex;align-items:baseline;gap:5px;font-family:'IBM Plex Mono';font-size:13px;color:var(--ink-soft);margin-top:2px;}
+  .wage-row input{
+    width:70px;font-family:'IBM Plex Mono';font-size:13px;color:var(--ink);
+    border:none;border-bottom:1px solid var(--ruled);background:transparent;padding:1px 2px;
+  }
+  .wage-row input:focus{outline:none;border-bottom-color:var(--red);}
+  .del{background:none;border:none;color:var(--ink-soft);cursor:pointer;font-size:16px;line-height:1;padding:2px 4px;}
+  .del:hover{color:var(--red);}
+
+  .weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px;}
+  .weekdays span{font-size:10.5px;text-align:center;color:var(--ink-soft);font-family:'IBM Plex Mono';}
+  .caldays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px;}
+  .daycell{
+    aspect-ratio:1/1;border-radius:5px;
+    border:1px solid var(--ruled);
+    background:rgba(255,255,255,0.35);
+    font-family:'IBM Plex Mono';font-size:11px;color:var(--ink-soft);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    position:relative;user-select:none;
+  }
+  .daycell.empty{visibility:hidden;cursor:default;}
+  .daycell.worked{
+    background:transparent;color:var(--red);font-weight:700;
+    border-color:var(--red);
+  }
+  .daycell.worked::after{
+    content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:14px;color:var(--red);transform:rotate(-6deg);
+  }
+  .daycell.worked span{display:none;}
+  .daycell:hover{border-color:var(--ink);}
+
+  .card-foot{
+    display:flex;justify-content:space-between;align-items:center;
+    border-top:1px dashed var(--ruled);padding-top:10px;margin-top:2px;
+    font-family:'IBM Plex Mono';font-size:13px;
+  }
+  .card-foot .total{color:var(--red);font-weight:700;font-size:15px;}
+  .paidtoggle{
+    font-size:11.5px;font-family:'IBM Plex Sans';cursor:pointer;
+    border:1px solid var(--ink-soft);border-radius:5px;padding:4px 8px;
+    background:transparent;color:var(--ink-soft);
+  }
+  .paidtoggle.active{border-color:var(--green);color:var(--green);}
+
+  .empty-state{
+    text-align:center;color:var(--ink-soft);padding:40px 20px;
+    border:1px dashed var(--ruled);border-radius:10px;background:var(--card);
+    font-size:14px;
+  }
+
+  .history{margin-top:10px;}
+  .history h2{font-family:'Special Elite', cursive;font-size:19px;margin-bottom:4px;}
+  .history .hint{color:var(--ink-soft);font-size:12.5px;margin-bottom:12px;}
+  table.hist{
+    width:100%;border-collapse:collapse;background:var(--card);
+    border:1px solid var(--ruled);border-radius:8px;overflow:hidden;
+    font-size:13.5px;
+  }
+  table.hist th, table.hist td{
+    padding:9px 12px;text-align:left;border-bottom:1px solid var(--ruled);
+  }
+  table.hist th{
+    font-family:'IBM Plex Sans';font-weight:600;font-size:11.5px;
+    text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);
+    background:var(--paper-alt);
+  }
+  table.hist td.num{font-family:'IBM Plex Mono';}
+  table.hist td.total{font-family:'IBM Plex Mono';color:var(--red);font-weight:700;}
+  table.hist tr.month-row td{
+    font-family:'Special Elite', cursive;font-size:13px;background:var(--paper-alt);
+    padding-top:12px;
+  }
+  .status-tag{font-size:11px;padding:2px 7px;border-radius:4px;border:1px solid;}
+  .status-tag.paid{color:var(--green);border-color:var(--green);}
+  .status-tag.pending{color:var(--red);border-color:var(--red);}
+  .grand-row td{font-weight:700;border-top:2px solid var(--ink);}
+
+  .footnote{
+    text-align:center;color:var(--ink-soft);font-size:12px;
+    margin-top:26px;padding-top:14px;border-top:1px dashed var(--ruled);
+    line-height:1.6;
+  }
+
+  @media (max-width:520px){
+    h1{font-size:24px;}
+    .monthbar{flex-direction:column;align-items:stretch;text-align:center;}
+    table.hist{font-size:12px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <h1>Kutlu Deri</h1>
+      <p class="subtitle">Fabrika · günlük (yevmiyeli) işçi takibi</p>
+    </div>
+    <div class="stamp-mini">YEREL KAYIT</div>
+  </header>
+
+  <div class="monthbar">
+    <div class="monthnav">
+      <button id="prevMonth">‹</button>
+      <div class="label" id="monthLabel">—</div>
+      <button id="nextMonth">›</button>
+    </div>
+    <div class="month-total">Bu ay ödenecek toplam: <b id="monthTotal">0 ₺</b></div>
+  </div>
+
+  <div class="mailbar" id="mailbar">
+    <div class="mailbar-row">
+      <div class="field">
+        <label>Gönderen e-posta</label>
+        <input type="email" id="fromEmail" placeholder="gonderen@gmail.com">
+      </div>
+      <div class="field">
+        <label>Alıcı e-posta</label>
+        <input type="email" id="toEmail" placeholder="alici@gmail.com">
+      </div>
+      <button class="btn" id="sendReportBtn" type="button">✉ Ay sonu raporunu maille</button>
+    </div>
+    <p class="mail-hint">Butona basınca bilgisayarındaki mail programı (Gmail, Outlook vb.) bu ayın raporuyla dolu şekilde açılır; "Gönder" demen yeterli. Kutucuklardaki adresler otomatik hatırlanır, istediğin zaman değiştirebilirsin.</p>
+  </div>
+
+  <div class="addbar">
+    <form class="addform" id="addForm">
+      <div class="field">
+        <label>İşçi adı</label>
+        <input type="text" id="newName" placeholder="Örn. Ahmet Yılmaz" required>
+      </div>
+      <div class="field">
+        <label>Günlük yevmiye (₺)</label>
+        <input type="number" id="newWage" placeholder="850" min="0" step="1" required>
+      </div>
+      <button type="submit" class="btn">+ İşçi ekle</button>
+    </form>
+  </div>
+
+  <div class="workers" id="workersGrid"></div>
+
+  <div class="history">
+    <h2>Aylık Geçmiş</h2>
+    <p class="hint">Geçmiş tüm ayların kaydı — kim, kaç gün çalıştı, ne kadar hak etti.</p>
+    <div id="historyBox"></div>
+  </div>
+
+  <p class="footnote">Tüm kayıtlar yalnızca bu bilgisayardaki tarayıcıda saklanır, hiçbir yere gönderilmez. Tarayıcı geçmişini/verilerini temizlersen kayıtlar silinir — önemliyse ara sıra yedek almanı öneririz.</p>
+
+</div>
+
+<script>
+const WEEKDAYS = ["Pt","Sa","Ça","Pe","Cu","Ct","Pz"];
+const MONTHS = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+
+let workers = [];          // [{id, name, wage}]
+let today = new Date();
+let curYear = today.getFullYear();
+let curMonth = today.getMonth(); // 0-indexed
+let curRecord = {};        // { workerId: {name, wage, days:[...], paid:bool} }
+
+const fmtTL = n => (Math.round(n)).toLocaleString('tr-TR') + ' ₺';
+const LS_PREFIX = 'kutlu_';
+const recordKey = (y,m) => `${LS_PREFIX}record_${y}-${String(m+1).padStart(2,'0')}`;
+const uid = () => 'w_' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+
+// Tüm veriler yalnızca bu bilgisayarın tarayıcısındaki localStorage'da tutulur.
+// Sunucuya veya internete hiçbir şey gönderilmez.
+async function loadWorkers(){
+  try{
+    const raw = localStorage.getItem(LS_PREFIX + 'workers');
+    workers = raw ? JSON.parse(raw) : [];
+  }catch(e){ workers = []; }
+}
+async function saveWorkers(){
+  try{ localStorage.setItem(LS_PREFIX + 'workers', JSON.stringify(workers)); }
+  catch(e){ console.error('workers save failed', e); }
+}
+
+async function loadRecord(y,m){
+  try{
+    const raw = localStorage.getItem(recordKey(y,m));
+    return raw ? JSON.parse(raw) : {};
+  }catch(e){ return {}; }
+}
+async function saveRecord(y,m,data){
+  try{ localStorage.setItem(recordKey(y,m), JSON.stringify(data)); }
+  catch(e){ console.error('record save failed', e); }
+}
+
+function loadMailSettings(){
+  const from = localStorage.getItem(LS_PREFIX + 'fromEmail') || 'bulentaydemir23232323@gmail.com';
+  const to = localStorage.getItem(LS_PREFIX + 'toEmail') || 'bulentaydemir2323@gmail.com';
+  document.getElementById('fromEmail').value = from;
+  document.getElementById('toEmail').value = to;
+}
+function saveMailSettings(){
+  localStorage.setItem(LS_PREFIX + 'fromEmail', document.getElementById('fromEmail').value.trim());
+  localStorage.setItem(LS_PREFIX + 'toEmail', document.getElementById('toEmail').value.trim());
+}
+
+function buildMonthReportText(){
+  const monthName = `${MONTHS[curMonth]} ${curYear}`;
+  const entries = Object.values(curRecord).filter(e => e.days && e.days.length > 0);
+  let lines = [`KUTLU DERİ - ${monthName} PUANTAJ RAPORU`, ''];
+  if(entries.length === 0){
+    lines.push('Bu ay için kayıtlı çalışma günü bulunmuyor.');
+  }else{
+    let grand = 0;
+    entries.sort((a,b) => (a.name||'').localeCompare(b.name||'', 'tr'));
+    entries.forEach(e => {
+      const total = e.days.length * Number(e.wage || 0);
+      grand += total;
+      const sortedDays = [...e.days].sort((a,b) => a-b).join(', ');
+      lines.push(`${e.name} — ${e.days.length} gün x ${fmtTL(e.wage)} = ${fmtTL(total)}  [${e.paid ? 'Ödendi' : 'Ödenmedi'}]`);
+      lines.push(`  Çalışılan günler: ${sortedDays}`);
+    });
+    lines.push('');
+    lines.push(`GENEL TOPLAM: ${fmtTL(grand)}`);
+  }
+  return lines.join('\n');
+}
+
+function sendMonthReport(){
+  saveMailSettings();
+  const to = document.getElementById('toEmail').value.trim();
+  const from = document.getElementById('fromEmail').value.trim();
+  if(!to){ alert('Lütfen alıcı e-posta adresini gir.'); return; }
+  const subject = `Kutlu Deri - ${MONTHS[curMonth]} ${curYear} Puantaj Raporu`;
+  const body = buildMonthReportText() + (from ? `\n\n(Gönderen hesap: ${from})` : '');
+  const mailto = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailto;
+}
+
+function daysInMonth(y,m){ return new Date(y, m+1, 0).getDate(); }
+function firstWeekdayMon(y,m){ return (new Date(y,m,1).getDay() + 6) % 7; }
+
+async function switchMonth(delta){
+  curMonth += delta;
+  if(curMonth > 11){ curMonth = 0; curYear++; }
+  if(curMonth < 0){ curMonth = 11; curYear--; }
+  await enterMonth();
+}
+
+async function enterMonth(){
+  document.getElementById('monthLabel').textContent = `${MONTHS[curMonth]} ${curYear}`;
+  curRecord = await loadRecord(curYear, curMonth);
+  renderWorkers();
+}
+
+function getEntry(workerId, worker){
+  if(!curRecord[workerId]){
+    curRecord[workerId] = { name: worker.name, wage: worker.wage, days: [], paid: false };
+  }
+  return curRecord[workerId];
+}
+
+function renderWorkers(){
+  const grid = document.getElementById('workersGrid');
+  grid.innerHTML = '';
+
+  if(workers.length === 0){
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">Henüz işçi eklenmedi. Yukarıdan bir işçi ekleyerek başla.</div>`;
+    updateMonthTotal();
+    return;
+  }
+
+  const dim = daysInMonth(curYear, curMonth);
+  const offset = firstWeekdayMon(curYear, curMonth);
+
+  workers.forEach(w => {
+    const entry = getEntry(w.id, w);
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    if(entry.paid && entry.days.length > 0){
+      const stamp = document.createElement('div');
+      stamp.className = 'paidstamp';
+      stamp.textContent = 'ÖDENDİ';
+      card.appendChild(stamp);
+    }
+
+    const head = document.createElement('div');
+    head.className = 'card-head';
+    head.innerHTML = `
+      <div>
+        <div class="wname" contenteditable="true" spellcheck="false">${escapeHtml(w.name)}</div>
+        <div class="wage-row">Yevmiye: <input type="number" min="0" step="1" value="${w.wage}"> ₺ / gün</div>
+      </div>
+      <button class="del" title="İşçiyi sil">✕</button>
+    `;
+    card.appendChild(head);
+
+    // weekday header
+    const wd = document.createElement('div');
+    wd.className = 'weekdays';
+    WEEKDAYS.forEach(d => { const s = document.createElement('span'); s.textContent = d; wd.appendChild(s); });
+    card.appendChild(wd);
+
+    // calendar
+    const cal = document.createElement('div');
+    cal.className = 'caldays';
+    for(let i=0;i<offset;i++){
+      const e = document.createElement('div');
+      e.className = 'daycell empty';
+      cal.appendChild(e);
+    }
+    for(let d=1; d<=dim; d++){
+      const cell = document.createElement('div');
+      const worked = entry.days.includes(d);
+      cell.className = 'daycell' + (worked ? ' worked' : '');
+      cell.innerHTML = `<span>${d}</span>`;
+      cell.dataset.day = d;
+      cell.addEventListener('click', () => toggleDay(w.id, d));
+      cal.appendChild(cell);
+    }
+    card.appendChild(cal);
+
+    // footer
+    const foot = document.createElement('div');
+    foot.className = 'card-foot';
+    const total = entry.days.length * Number(w.wage || 0);
+    foot.innerHTML = `
+      <div>${entry.days.length} gün · <span class="total">${fmtTL(total)}</span></div>
+      <button class="paidtoggle ${entry.paid ? 'active' : ''}">${entry.paid ? '✓ Ödendi' : 'Ödenmedi'}</button>
+    `;
+    card.appendChild(foot);
+
+    // wire events
+    head.querySelector('.wname').addEventListener('blur', (e) => {
+      w.name = e.target.textContent.trim() || w.name;
+      saveWorkers();
+    });
+    head.querySelector('.wage-row input').addEventListener('change', (e) => {
+      w.wage = Number(e.target.value) || 0;
+      saveWorkers();
+      renderWorkers();
+    });
+    head.querySelector('.del').addEventListener('click', () => deleteWorker(w.id));
+    foot.querySelector('.paidtoggle').addEventListener('click', () => togglePaid(w.id));
+
+    grid.appendChild(card);
+  });
+
+  // recalc day-cell listeners need current cell to reflect click target's day; redo click binding properly
+  updateMonthTotal();
+}
+
+function escapeHtml(s){
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+
+async function toggleDay(workerId, day){
+  const worker = workers.find(w => w.id === workerId);
+  if(!worker) return;
+  const entry = getEntry(workerId, worker);
+  const idx = entry.days.indexOf(day);
+  if(idx === -1) entry.days.push(day); else entry.days.splice(idx,1);
+  entry.name = worker.name;
+  entry.wage = worker.wage;
+  await saveCurrentRecord();
+  renderWorkers();
+  renderHistory();
+}
+
+async function saveCurrentRecord(){
+  await saveRecord(curYear, curMonth, curRecord);
+}
+
+function updateMonthTotal(){
+  let total = 0;
+  Object.values(curRecord).forEach(e => { total += e.days.length * Number(e.wage || 0); });
+  document.getElementById('monthTotal').textContent = fmtTL(total);
+}
+
+async function addWorker(name, wage){
+  workers.push({ id: uid(), name, wage: Number(wage) || 0 });
+  await saveWorkers();
+  renderWorkers();
+}
+
+async function deleteWorker(id){
+  if(!confirm('Bu işçiyi listeden silmek istediğine emin misin? (Geçmiş aylardaki kayıtları etkilemez)')) return;
+  workers = workers.filter(w => w.id !== id);
+  await saveWorkers();
+  renderWorkers();
+}
+
+async function togglePaid(workerId){
+  const entry = curRecord[workerId];
+  if(!entry) return;
+  entry.paid = !entry.paid;
+  await saveCurrentRecord();
+  renderWorkers();
+  renderHistory();
+}
+
+// ---- History ----
+async function renderHistory(){
+  const box = document.getElementById('historyBox');
+  let keys = [];
+  try{
+    keys = Object.keys(localStorage).filter(k => k.startsWith(LS_PREFIX + 'record_'));
+  }catch(e){ keys = []; }
+
+  if(keys.length === 0){
+    box.innerHTML = '<div class="empty-state">Henüz kaydedilmiş bir ay yok. Puantaj işaretledikçe burada birikecek.</div>';
+    return;
+  }
+
+  keys.sort().reverse();
+  const months = [];
+  for(const k of keys){
+    try{
+      const raw = localStorage.getItem(k);
+      const data = raw ? JSON.parse(raw) : {};
+      const [y,m] = k.replace(LS_PREFIX + 'record_','').split('-').map(Number);
+      months.push({ y, m: m-1, data });
+    }catch(e){ /* skip */ }
+  }
+
+  let html = `<table class="hist"><thead><tr>
+    <th>Ay</th><th>İşçi</th><th>Gün</th><th>Yevmiye</th><th>Toplam</th><th>Durum</th>
+  </tr></thead><tbody>`;
+
+  let grandTotal = 0;
+  months.forEach(({y,m,data}) => {
+    const entries = Object.entries(data).filter(([_,e]) => e.days && e.days.length > 0);
+    if(entries.length === 0) return;
+    let monthTotal = 0;
+    html += `<tr class="month-row"><td colspan="6">${MONTHS[m]} ${y}</td></tr>`;
+    entries.forEach(([wid, e]) => {
+      const total = e.days.length * Number(e.wage || 0);
+      monthTotal += total;
+      grandTotal += total;
+      html += `<tr>
+        <td></td>
+        <td>${escapeHtml(e.name || '—')}</td>
+        <td class="num">${e.days.length}</td>
+        <td class="num">${fmtTL(e.wage || 0)}</td>
+        <td class="total">${fmtTL(total)}</td>
+        <td><span class="status-tag ${e.paid ? 'paid' : 'pending'}">${e.paid ? 'Ödendi' : 'Bekliyor'}</span></td>
+      </tr>`;
+    });
+  });
+
+  html += `<tr class="grand-row"><td colspan="4">Genel Toplam</td><td class="total">${fmtTL(grandTotal)}</td><td></td></tr>`;
+  html += `</tbody></table>`;
+  box.innerHTML = html;
+}
+
+// ---- init ----
+document.getElementById('prevMonth').addEventListener('click', () => switchMonth(-1));
+document.getElementById('nextMonth').addEventListener('click', () => switchMonth(1));
+document.getElementById('sendReportBtn').addEventListener('click', sendMonthReport);
+document.getElementById('fromEmail').addEventListener('change', saveMailSettings);
+document.getElementById('toEmail').addEventListener('change', saveMailSettings);
+document.getElementById('addForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = document.getElementById('newName').value.trim();
+  const wage = document.getElementById('newWage').value;
+  if(!name) return;
+  await addWorker(name, wage);
+  e.target.reset();
+});
+
+(async function init(){
+  loadMailSettings();
+  await loadWorkers();
+  await enterMonth();
+  await renderHistory();
+})();
+</script>
+</body>
+</html>
